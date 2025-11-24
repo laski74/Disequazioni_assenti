@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correzione Verifica - Disequazioni Lineari</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: #764ba2;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+        
+        .exercise {
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .exercise:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .exercise-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .exercise-header:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #653a8b 100%);
+        }
+        
+        .exercise-title {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .points {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+        
+        .exercise-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #f9f9f9;
+        }
+        
+        .exercise-content.open {
+            max-height: 5000px;
+            padding: 20px;
+        }
+        
+        .solution-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid #667eea;
+        }
+
+        .step-number {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-title {
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-title::before {
+            content: "⚠️";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-title {
+            color: #0c5460;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tip-title::before {
+            content: "💡";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        
+        .final-answer {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .error-title {
+            color: #721c24;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .error-title::before {
+            content: "❌";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        
+        .expand-all {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .calculation {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #6c757d;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .schema {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .number-line {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        table.sign-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        table.sign-table th,
+        table.sign-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        table.sign-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        table.sign-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .positive {
+            background: #d4edda !important;
+        }
+
+        .negative {
+            background: #f8d7da !important;
+        }
+
+        .zero {
+            background: #d4edda !important;
+            font-weight: bold;
+        }
+
+        .undefined {
+            background: #ffc107 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Correzione Verifica</h1>
+        <p class="subtitle">Disequazioni Lineari</p>
+        <div class="quote">
+            "Se sali un gradino dopo l'altro senza guardare la fine della scala, arriverai in cima."
+        </div>
+        
+        <div class="expand-all">
+            <button class="btn" onclick="toggleAll()">Espandi/Riduci Tutto</button>
+        </div>
+
+        <!-- ESERCIZIO 1 -->
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleExercise(1)">
+                <span class="exercise-title">Esercizio 1 - Disequazione con Frazioni e Quadrato</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="points">1,5 punti</span>
+                    <span class="toggle-icon" id="icon-1">▼</span>
+                </div>
+            </div>
+            <div class="exercise-content" id="content-1">
+                <div class="solution-section">
+                    <h3>📋 Testo</h3>
+                    <p>$$\frac{6x - 1}{4} - \left(x + \frac{1}{2}\right)^2 \leq \frac{(2x + 1)(1 - 2x)}{8} - \frac{1}{2}x^2$$</p>
+                </div>
+
+                <div class="solution-section">
+                    <h3>✅ Svolgimento Completo</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">Passo 1: Sviluppo del quadrato a sinistra</div>
+                        <p>$$\left(x + \frac{1}{2}\right)^2 = x^2 + 2 \cdot x \cdot \frac{1}{2} + \frac{1}{4} = x^2 + x + \frac{1}{4}$$</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 2: Sviluppo del prodotto a destra</div>
+                        <p>$$(2x + 1)(1 - 2x) = 2x - 4x^2 + 1 - 2x = 1 - 4x^2$$</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 3: Sostituzione nella disequazione</div>
+                        <p>$$\frac{6x - 1}{4} - \left(x^2 + x + \frac{1}{4}\right) \leq \frac{1 - 4x^2}{8} - \frac{1}{2}x^2$$</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 4: Minimo comune multiplo (mcm = 8)</div>
+                        <p>Moltiplichiamo tutti i termini per 8:</p>
+                        <div class="calculation">
+                            $$8 \cdot \frac{6x - 1}{4} - 8\left(x^2 + x + \frac{1}{4}\right) \leq 8 \cdot \frac{1 - 4x^2}{8} - 8 \cdot \frac{1}{2}x^2$$
+                            $$2(6x - 1) - 8x^2 - 8x - 2 \leq 1 - 4x^2 - 4x^2$$
+                            $$12x - 2 - 8x^2 - 8x - 2 \leq 1 - 8x^2$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 5: Semplificazione</div>
+                        <div class="calculation">
+                            $$-8x^2 + 4x - 4 \leq -8x^2 + 1$$
+                        </div>
+                        <p>Portiamo tutto a sinistra:</p>
+                        <div class="calculation">
+                            $$-8x^2 + 4x - 4 + 8x^2 - 1 \leq 0$$
+                            $$4x - 5 \leq 0$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 6: Risoluzione</div>
+                        <div class="calculation">
+                            $$4x \leq 5$$
+                            $$x \leq \frac{5}{4}$$
+                        </div>
+                    </div>
+
+                    <div class="final-answer">
+                        $$x \leq \frac{5}{4}$$
+                        <br><br>
+                        In forma di intervallo: \(\left(-\infty, \frac{5}{4}\right]\)
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <div class="warning-title">Errori Comuni</div>
+                    <ul>
+                        <li><strong>Quadrato del binomio sbagliato:</strong> \(\left(x + \frac{1}{2}\right)^2 = x^2 + \frac{1}{4}\) dimenticando il termine \(2 \cdot x \cdot \frac{1}{2} = x\)</li>
+                        <li><strong>Prodotto notevole errato:</strong> \((2x+1)(1-2x) = 2x - 2x = 0\) (SBAGLIATO! È una differenza di quadrati)</li>
+                        <li><strong>Errori di segno:</strong> Non distribuire correttamente il segno meno davanti alla parentesi</li>
+                        <li><strong>mcm sbagliato:</strong> Usare 4 invece di 8, o non moltiplicare correttamente tutti i termini</li>
+                        <li><strong>Semplificazione errata:</strong> Non raggruppare correttamente i termini in \(x^2\), che si elidono</li>
+                    </ul>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Suggerimenti Utili</div>
+                    <ul>
+                        <li><strong>Quadrato di binomio:</strong> \((a + b)^2 = a^2 + 2ab + b^2\) (non dimenticare il doppio prodotto!)</li>
+                        <li><strong>Prodotto somma per differenza:</strong> \((a+b)(a-b) = a^2 - b^2\)</li>
+                        <li>Controlla che i termini in \(x^2\) si semplifichino, altrimenti hai fatto un errore</li>
+                        <li>Quando moltiplichi per il mcm, non dimenticare nessun termine</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESERCIZIO 2 -->
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleExercise(2)">
+                <span class="exercise-title">Esercizio 2 - Disequazione Fratta</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="points">2 punti</span>
+                    <span class="toggle-icon" id="icon-2">▼</span>
+                </div>
+            </div>
+            <div class="exercise-content" id="content-2">
+                <div class="solution-section">
+                    <h3>📋 Testo</h3>
+                    <p>$$\frac{16 - x^2}{2x^3 - 12x^2 + 18x} \geq 0$$</p>
+                </div>
+
+                <div class="solution-section">
+                    <h3>✅ Svolgimento Completo</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">Passo 1: Scomposizione del numeratore</div>
+                        <p>Il numeratore è una differenza di quadrati:</p>
+                        <div class="calculation">
+                            $$16 - x^2 = 4^2 - x^2 = (4-x)(4+x)$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 2: Scomposizione del denominatore</div>
+                        <p>Raccogliamo \(2x\):</p>
+                        <div class="calculation">
+                            $$2x^3 - 12x^2 + 18x = 2x(x^2 - 6x + 9)$$
+                        </div>
+                        <p>Riconosciamo il quadrato di binomio:</p>
+                        <div class="calculation">
+                            $$x^2 - 6x + 9 = (x-3)^2$$
+                        </div>
+                        <p>Quindi:</p>
+                        <div class="calculation">
+                            $$2x^3 - 12x^2 + 18x = 2x(x-3)^2$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 3: Riscrittura della disequazione</div>
+                        <p>$$\frac{(4-x)(4+x)}{2x(x-3)^2} \geq 0$$</p>
+                        <p>Possiamo dividere per 2 (positivo):</p>
+                        <p>$$\frac{(4-x)(4+x)}{x(x-3)^2} \geq 0$$</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 4: Studio del segno</div>
+                        <div class="schema">
+                            <p><strong>Zeri del numeratore:</strong></p>
+                            <ul>
+                                <li>\(4 - x = 0 \Rightarrow x = 4\)</li>
+                                <li>\(4 + x = 0 \Rightarrow x = -4\)</li>
+                            </ul>
+                            <p><strong>Zeri del denominatore:</strong></p>
+                            <ul>
+                                <li>\(x = 0\) (NO, denominatore!)</li>
+                                <li>\((x-3)^2 = 0 \Rightarrow x = 3\) (NO, denominatore!)</li>
+                            </ul>
+                        </div>
+                        <p><strong>Punti critici in ordine:</strong> -4, 0, 3, 4</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 5: Tabella dei segni</div>
+                        <div class="schema">
+                            <table class="sign-table">
+                                <tr>
+                                    <th>Intervallo</th>
+                                    <th>4-x</th>
+                                    <th>4+x</th>
+                                    <th>x</th>
+                                    <th>(x-3)²</th>
+                                    <th><strong>Frazione</strong></th>
+                                </tr>
+                                <tr>
+                                    <td>\(x < -4\)</td>
+                                    <td>+</td>
+                                    <td>−</td>
+                                    <td>−</td>
+                                    <td>+</td>
+                                    <td class="positive"><strong>+</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(x = -4\)</td>
+                                    <td>+</td>
+                                    <td>0</td>
+                                    <td>−</td>
+                                    <td>+</td>
+                                    <td class="zero"><strong>0</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(-4 < x < 0\)</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>−</td>
+                                    <td>+</td>
+                                    <td class="negative"><strong>−</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(x = 0\)</td>
+                                    <td colspan="5" class="undefined">NON DEFINITA</td>
+                                </tr>
+                                <tr>
+                                    <td>\(0 < x < 3\)</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td class="positive"><strong>+</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(x = 3\)</td>
+                                    <td colspan="5" class="undefined">NON DEFINITA</td>
+                                </tr>
+                                <tr>
+                                    <td>\(3 < x < 4\)</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td class="positive"><strong>+</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(x = 4\)</td>
+                                    <td>0</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td class="zero"><strong>0</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>\(x > 4\)</td>
+                                    <td>−</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td>+</td>
+                                    <td class="negative"><strong>−</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 6: Soluzione</div>
+                        <p>Cerchiamo dove la frazione è \(\geq 0\) (positiva o nulla):</p>
+                        <p>La frazione è positiva o zero negli intervalli evidenziati in verde.</p>
+                        <p><strong>Nota:</strong> Possiamo includere \(x = -4\) e \(x = 4\) perché la frazione vale 0 (numeratore = 0).</p>
+                        <p><strong>Dobbiamo escludere:</strong> \(x = 0\) e \(x = 3\) (denominatore = 0)</p>
+                    </div>
+
+                    <div class="final-answer">
+                        $$x \in (-\infty, -4] \cup (0, 3) \cup (3, 4]$$
+                        <br><br>
+                        oppure
+                        <br><br>
+                        $$x \leq -4 \quad \vee \quad 0 < x < 3 \quad \vee \quad 3 < x \leq 4$$
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <div class="warning-title">Errori Comuni</div>
+                    <ul>
+                        <li><strong>Non scomporre correttamente:</strong> \(16 - x^2 \neq (4-x)^2\)</li>
+                        <li><strong>Dimenticare il raccoglimento:</strong> Non vedere che al denominatore c'è \(2x\) da raccogliere</li>
+                        <li><strong>Non riconoscere \((x-3)^2\):</strong> Lasciare \(x^2 - 6x + 9\) senza scomporlo</li>
+                        <li><strong>Includere gli zeri del denominatore:</strong> Scrivere \(x = 3\) nella soluzione</li>
+                        <li><strong>Sbagliare il segno di \((x-3)^2\):</strong> Dire che è negativo per \(x < 3\) (è SEMPRE positivo o zero!)</li>
+                        <li><strong>Tabella dei segni errata:</strong> Non considerare che un quadrato è sempre \(\geq 0\)</li>
+                        <li><strong>Includere intervalli sbagliati:</strong> Prendere dove è negativa invece che positiva</li>
+                    </ul>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Metodo per Disequazioni Fratte</div>
+                    <ol>
+                        <li><strong>Porta tutto a sinistra</strong> e metti 0 a destra</li>
+                        <li><strong>Scomponi</strong> numeratore e denominatore il più possibile</li>
+                        <li><strong>Trova gli zeri:</strong>
+                            <ul>
+                                <li>Numeratore = 0 → possono essere inclusi nella soluzione</li>
+                                <li>Denominatore = 0 → MAI inclusi (NON DEFINITA)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Fai la tabella dei segni</strong> per ogni fattore</li>
+                        <li><strong>Ricorda:</strong> Un quadrato \((a)^2\) è sempre \(\geq 0\)</li>
+                        <li><strong>Soluzione finale:</strong> prendi gli intervalli che soddisfano la disequazione</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESERCIZIO 3 -->
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleExercise(3)">
+                <span class="exercise-title">Esercizio 3 - Disequazione con Più Frazioni</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="points">2 punti</span>
+                    <span class="toggle-icon" id="icon-3">▼</span>
+                </div>
+            </div>
+            <div class="exercise-content" id="content-3">
+                <div class="solution-section">
+                    <h3>📋 Testo</h3>
+                    <p>$$-\frac{3x}{2x + 8} > \frac{10 - 4x}{x + 4} + \frac{1}{2}$$</p>
+                </div>
+
+                <div class="solution-section">
+                    <h3>✅ Svolgimento Completo</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">Passo 1: Semplificazione del primo denominatore</div>
+                        <p>$$2x + 8 = 2(x + 4)$$</p>
+                        <p>La disequazione diventa:</p>
+                        <p>$$-\frac{3x}{2(x + 4)} > \frac{10 - 4x}{x + 4} + \frac{1}{2}$$</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 2: Minimo comune multiplo</div>
+                        <p>I denominatori sono: \(2(x+4)\), \((x+4)\), \(2\)</p>
+                        <p><strong>mcm = \(2(x + 4)\)</strong></p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 3: Moltiplicazione per il mcm</div>
+                        <p>Moltiplichiamo entrambi i membri per \(2(x+4)\):</p>
+                        <div class="calculation">
+                            $$-3x > 2(10 - 4x) + (x + 4)$$
+                        </div>
+                        <p><strong>ATTENZIONE:</strong> Quando si moltiplica per un'espressione che contiene \(x\), bisogna distinguere i casi!</p>
+                        <ul>
+                            <li>Se \(x + 4 > 0\) (cioè \(x > -4\)): il verso rimane \(>\)</li>
+                            <li>Se \(x + 4 < 0\) (cioè \(x < -4\)): il verso si inverte \(<\)</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 4: CASO 1 - Se \(x > -4\)</div>
+                        <p>Il verso della disequazione rimane invariato:</p>
+                        <div class="calculation">
+                            $$-3x > 2(10 - 4x) + (x + 4)$$
+                            $$-3x > 20 - 8x + x + 4$$
+                            $$-3x > 24 - 7x$$
+                            $$-3x + 7x > 24$$
+                            $$4x > 24$$
+                            $$x > 6$$
+                        </div>
+                        <p>Intersecando con la condizione \(x > -4\):</p>
+                        <p><strong>Soluzione caso 1:</strong> \(x > 6\)</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 5: CASO 2 - Se \(x < -4\)</div>
+                        <p>Il verso della disequazione si inverte:</p>
+                        <div class="calculation">
+                            $$-3x < 20 - 8x + x + 4$$
+                            $$-3x < 24 - 7x$$
+                            $$-3x + 7x < 24$$
+                            $$4x < 24$$
+                            $$x < 6$$
+                        </div>
+                        <p>Intersecando con la condizione \(x < -4\):</p>
+                        <p><strong>Soluzione caso 2:</strong> \(x < -4\)</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 6: Soluzione finale</div>
+                        <p>Unione delle soluzioni dei due casi:</p>
+                        <p>Caso 1: \(x > 6\)</p>
+                        <p>Caso 2: \(x < -4\)</p>
+                    </div>
+
+                    <div class="final-answer">
+                        $$x < -4 \quad \vee \quad x > 6$$
+                        <br><br>
+                        In forma di intervallo: \((-\infty, -4) \cup (6, +\infty)\)
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <div class="warning-title">Errori Comuni</div>
+                    <ul>
+                        <li><strong>NON distinguere i casi:</strong> Moltiplicare per \((x+4)\) senza considerare il segno</li>
+                        <li><strong>Non semplificare \(2x + 8\):</strong> Non vedere che \(2x + 8 = 2(x+4)\)</li>
+                        <li><strong>mcm sbagliato:</strong> Usare solo \((x+4)\) dimenticando il fattore 2</li>
+                        <li><strong>Errori nei calcoli:</strong>
+                            <ul>
+                                <li>\(2(10 - 4x) = 20 - 4x\) invece di \(20 - 8x\)</li>
+                                <li>Non sommare correttamente: \(-3x + 7x = 10x\)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Non fare l'intersezione:</strong> Nel caso 1, scrivere solo \(x > 6\) senza verificare che sia compatibile con \(x > -4\)</li>
+                        <li><strong>Invertire il verso quando non serve:</strong> O viceversa, non invertirlo quando bisogna</li>
+                        <li><strong>Dimenticare di escludere \(x = -4\):</strong> (anche se qui è già escluso dalla soluzione)</li>
+                    </ul>
+                </div>
+
+                <div class="error-box">
+                    <div class="error-title">Errore Gravissimo</div>
+                    <p><strong>MAI moltiplicare per un'espressione contenente \(x\) senza distinguere i casi!</strong></p>
+                    <p>Se moltiplichi per \((x+4)\):</p>
+                    <ul>
+                        <li>Se \((x+4) > 0\): il verso rimane uguale</li>
+                        <li>Se \((x+4) < 0\): il verso si inverte</li>
+                        <li>Se \((x+4) = 0\): la frazione non è definita</li>
+                    </ul>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Strategia Alternativa (più sicura)</div>
+                    <p><strong>Metodo consigliato:</strong> Portare tutto a sinistra e studiare il segno con tabella</p>
+                    <ol>
+                        <li>Porta tutto a sinistra: \(-\frac{3x}{2(x + 4)} - \frac{10 - 4x}{x + 4} - \frac{1}{2} > 0\)</li>
+                        <li>Fai il mcm: \(\frac{-3x - 2(10-4x) - (x+4)}{2(x+4)} > 0\)</li>
+                        <li>Semplifica il numeratore</li>
+                        <li>Studia il segno con la tabella (come nell'esercizio 2)</li>
+                    </ol>
+                    <p>Questo metodo evita errori con i versi!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESERCIZIO 4 -->
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleExercise(4)">
+                <span class="exercise-title">Esercizio 4 - Sistema di Disequazioni</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="points">2 punti</span>
+                    <span class="toggle-icon" id="icon-4">▼</span>
+                </div>
+            </div>
+            <div class="exercise-content" id="content-4">
+                <div class="solution-section">
+                    <h3>📋 Testo</h3>
+                    <p>$$\begin{cases}
+                    2(x - 3) \leq 5(x - 1) + 2 \\
+                    \frac{1}{x - 1} < 0
+                    \end{cases}$$</p>
+                </div>
+
+                <div class="solution-section">
+                    <h3>✅ Svolgimento Completo</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">Passo 1: Risoluzione della prima disequazione</div>
+                        <p>$$2(x - 3) \leq 5(x - 1) + 2$$</p>
+                        <div class="calculation">
+                            $$2x - 6 \leq 5x - 5 + 2$$
+                            $$2x - 6 \leq 5x - 3$$
+                            $$2x - 5x \leq -3 + 6$$
+                            $$-3x \leq 3$$
+                        </div>
+                        <p><strong>Attenzione:</strong> Dividiamo per \(-3\) (negativo), quindi invertiamo il verso!</p>
+                        <div class="calculation">
+                            $$x \geq -1$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 2: Risoluzione della seconda disequazione</div>
+                        <p>$$\frac{1}{x - 1} < 0$$</p>
+                        <p>Dobbiamo capire quando una frazione è negativa.</p>
+                        <p><strong>Numeratore:</strong> \(1 > 0\) (sempre positivo)</p>
+                        <p><strong>Denominatore:</strong> \(x - 1\)</p>
+                        <p>Affinché la frazione sia negativa, il denominatore deve essere negativo:</p>
+                        <div class="calculation">
+                            $$x - 1 < 0$$
+                            $$x < 1$$
+                        </div>
+                        <p><strong>Nota:</strong> Dobbiamo anche escludere \(x = 1\) (denominatore = 0)</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 3: Intersezione delle soluzioni</div>
+                        <p>Il sistema richiede che entrambe le disequazioni siano soddisfatte contemporaneamente.</p>
+                        <div class="schema">
+                            <p><strong>Prima disequazione:</strong> \(x \geq -1\)</p>
+                            <p><strong>Seconda disequazione:</strong> \(x < 1\)</p>
+                            <p><strong>Intersezione:</strong> Dobbiamo trovare i valori che soddisfano ENTRAMBE</p>
+                        </div>
+                        
+                        <div class="number-line">
+                            <p style="text-align: left; margin-bottom: 10px;"><strong>Rappresentazione sulla retta:</strong></p>
+                            <p style="text-align: left;">Prima: \([-1, +\infty)\) → da \(-1\) incluso in poi</p>
+                            <p style="text-align: left;">Seconda: \((-\infty, 1)\) → fino a \(1\) escluso</p>
+                            <p style="text-align: left;"><strong>Intersezione: \([-1, 1)\) → da \(-1\) incluso a \(1\) escluso</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="final-answer">
+                        $$-1 \leq x < 1$$
+                        <br><br>
+                        In forma di intervallo: \([-1, 1)\)
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <div class="warning-title">Errori Comuni</div>
+                    <ul>
+                        <li><strong>Non invertire il verso:</strong> Quando si divide per \(-3\), scrivere \(x \leq -1\) invece di \(x \geq -1\)</li>
+                        <li><strong>Seconda disequazione sbagliata:</strong>
+                            <ul>
+                                <li>Dire che \(\frac{1}{x-1} < 0\) implica \(x - 1 > 0\) (SBAGLIATO! Il numeratore è positivo)</li>
+                                <li>Scrivere \(x > 1\) invece di \(x < 1\)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Fare l'unione invece dell'intersezione:</strong> Scrivere \(x \geq -1\) OPPURE \(x < 1\) invece di E</li>
+                        <li><strong>Includere \(x = 1\):</strong> Dimenticare che \(x = 1\) non è definito nella seconda disequazione</li>
+                        <li><strong>Errori di calcolo:</strong>
+                            <ul>
+                                <li>\(5(x-1) + 2 = 5x - 1\) invece di \(5x - 5 + 2 = 5x - 3\)</li>
+                                <li>\(2x - 5x = 3x\) invece di \(-3x\)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Come Risolvere i Sistemi</div>
+                    <ol>
+                        <li><strong>Risolvi ogni disequazione separatamente</strong></li>
+                        <li><strong>Per i sistemi con "e" (graffa):</strong> fai l'<strong>INTERSEZIONE</strong> delle soluzioni
+                            <ul>
+                                <li>Prendi solo i valori che soddisfano TUTTE le disequazioni</li>
+                                <li>È la parte comune delle soluzioni</li>
+                            </ul>
+                        </li>
+                        <li><strong>Frazioni negative:</strong>
+                            <ul>
+                                <li>Se numeratore \(> 0\): la frazione è negativa quando denominatore \(< 0\)</li>
+                                <li>Se numeratore \(< 0\): la frazione è negativa quando denominatore \(> 0\)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Ricorda:</strong> Quando dividi per un numero negativo, inverti il verso!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESERCIZIO 5 -->
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleExercise(5)">
+                <span class="exercise-title">Esercizio 5 - Problema con Disequazione</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="points">2 punti</span>
+                    <span class="toggle-icon" id="icon-5">▼</span>
+                </div>
+            </div>
+            <div class="exercise-content" id="content-5">
+                <div class="solution-section">
+                    <h3>📋 Testo</h3>
+                    <p>Ad un torneo di minigolf possono partecipare al massimo 28 giocatori (\(x \leq 28\)). Per organizzare il torneo si spendono 150 €, più 7 € per ogni partecipante. La quota di iscrizione è di 16 €. Quanti devono essere i giocatori affinché chi organizza il torneo non vada in perdita?</p>
+                </div>
+
+                <div class="solution-section">
+                    <h3>✅ Svolgimento Completo</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">Passo 1: Definizione della variabile</div>
+                        <p>Sia \(x\) = numero di giocatori che partecipano al torneo</p>
+                        <p><strong>Vincolo:</strong> \(x \leq 28\) (al massimo 28 giocatori)</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 2: Costi totali</div>
+                        <p>I costi per organizzare il torneo sono:</p>
+                        <ul>
+                            <li>Costo fisso: 150 €</li>
+                            <li>Costo variabile: 7 € per ogni giocatore</li>
+                        </ul>
+                        <div class="calculation">
+                            <strong>Costi totali</strong> = \(150 + 7x\) €
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 3: Ricavi totali</div>
+                        <p>Ogni giocatore paga una quota di iscrizione di 16 €</p>
+                        <div class="calculation">
+                            <strong>Ricavi totali</strong> = \(16x\) €
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 4: Condizione di non perdita</div>
+                        <p>Per non andare in perdita, i ricavi devono essere <strong>almeno uguali</strong> ai costi:</p>
+                        <div class="calculation">
+                            <strong>Ricavi</strong> \(\geq\) <strong>Costi</strong>
+                            $$16x \geq 150 + 7x$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 5: Risoluzione della disequazione</div>
+                        <div class="calculation">
+                            $$16x \geq 150 + 7x$$
+                            $$16x - 7x \geq 150$$
+                            $$9x \geq 150$$
+                            $$x \geq \frac{150}{9}$$
+                            $$x \geq \frac{50}{3}$$
+                            $$x \geq 16,\overline{6}$$
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 6: Interpretazione del risultato</div>
+                        <p>Poiché \(x\) rappresenta un numero di persone, deve essere un <strong>numero intero</strong>.</p>
+                        <p>$$x \geq 16,\overline{6}$$</p>
+                        <p>Il più piccolo intero che soddisfa questa condizione è <strong>17</strong>.</p>
+                        <p>Inoltre, sappiamo che \(x \leq 28\) (vincolo del problema).</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">Passo 7: Verifica (opzionale ma consigliata)</div>
+                        <div class="schema">
+                            <p><strong>Con 16 giocatori:</strong></p>
+                            <ul>
+                                <li>Ricavi: \(16 \times 16 = 256\) €</li>
+                                <li>Costi: \(150 + 7 \times 16 = 150 + 112 = 262\) €</li>
+                                <li>Perdita: \(256 - 262 = -6\) € ❌</li>
+                            </ul>
+                            
+                            <p><strong>Con 17 giocatori:</strong></p>
+                            <ul>
+                                <li>Ricavi: \(16 \times 17 = 272\) €</li>
+                                <li>Costi: \(150 + 7 \times 17 = 150 + 119 = 269\) €</li>
+                                <li>Guadagno: \(272 - 269 = 3\) € ✅</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="final-answer">
+                        Devono partecipare <strong>almeno 17 giocatori</strong>
+                        <br><br>
+                        Soluzione completa: \(17 \leq x \leq 28\) con \(x \in \mathbb{N}\)
+                        <br><br>
+                        In parole: da 17 a 28 giocatori
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <div class="warning-title">Errori Comuni</div>
+                    <ul>
+                        <li><strong>Scambiare ricavi e costi:</strong> Scrivere \(7x \geq 150 + 16x\) invece di \(16x \geq 150 + 7x\)</li>
+                        <li><strong>Verso della disequazione sbagliato:</strong> Scrivere \(16x \leq 150 + 7x\) (questo darebbe quando SI va in perdita)</li>
+                        <li><strong>Dimenticare il costo fisso:</strong> Scrivere \(16x \geq 7x\) dimenticando i 150 €</li>
+                        <li><strong>Non arrotondare correttamente:</strong> Rispondere \(16,\overline{6}\) giocatori invece di 17</li>
+                        <li><strong>Arrotondare per difetto:</strong> Rispondere 16 invece di 17 (con 16 si va in perdita!)</li>
+                        <li><strong>Dimenticare il vincolo:</strong> Non considerare che \(x \leq 28\)</li>
+                        <li><strong>Errori di calcolo:</strong>
+                            <ul>
+                                <li>\(\frac{150}{9} = 15\) invece di \(16,\overline{6}\)</li>
+                                <li>\(16 \times 17 = 240\) invece di \(272\)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Schema per Problemi con Disequazioni</div>
+                    <ol>
+                        <li><strong>Definisci la variabile:</strong> Cosa rappresenta \(x\)?</li>
+                        <li><strong>Identifica i vincoli:</strong> Quali limitazioni ci sono? (es: \(x \leq 28\))</li>
+                        <li><strong>Scrivi le espressioni:</strong>
+                            <ul>
+                                <li>Costi (cosa si spende)</li>
+                                <li>Ricavi (cosa si guadagna)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Imposta la disequazione:</strong>
+                            <ul>
+                                <li>"Non in perdita" → Ricavi \(\geq\) Costi</li>
+                                <li>"Guadagno" → Ricavi \(>\) Costi</li>
+                                <li>"In perdita" → Ricavi \(<\) Costi</li>
+                            </ul>
+                        </li>
+                        <li><strong>Risolvi matematicamente</strong></li>
+                        <li><strong>Interpreta il risultato:</strong>
+                            <ul>
+                                <li>Se \(x\) rappresenta persone/oggetti → numero intero!</li>
+                                <li>Arrotonda in modo sensato rispetto al problema</li>
+                            </ul>
+                        </li>
+                        <li><strong>Verifica:</strong> Controlla con un valore numerico</li>
+                    </ol>
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">Quando Arrotondare per Eccesso o Difetto</div>
+                    <p><strong>Arrotonda per ECCESSO quando:</strong></p>
+                    <ul>
+                        <li>Cerchi un minimo e vuoi soddisfare una condizione \(\geq\) (come in questo problema)</li>
+                        <li>Vuoi essere sicuro di superare una soglia</li>
+                    </ul>
+                    <p><strong>Arrotonda per DIFETTO quando:</strong></p>
+                    <ul>
+                        <li>Cerchi un massimo e vuoi soddisfare una condizione \(\leq\)</li>
+                        <li>Non vuoi superare un limite</li>
+                    </ul>
+                    <p><strong>In questo problema:</strong> \(x \geq 16,\overline{6}\) → arrotondiamo a 17 (per eccesso) perché vogliamo il minimo numero che garantisce di non andare in perdita</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleExercise(num) {
+            const content = document.getElementById(`content-${num}`);
+            const icon = document.getElementById(`icon-${num}`);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function toggleAll() {
+            const allContents = document.querySelectorAll('.exercise-content');
+            const allIcons = document.querySelectorAll('.toggle-icon');
+            
+            const anyOpen = Array.from(allContents).some(content => content.classList.contains('open'));
+            
+            if (anyOpen) {
+                allContents.forEach(content => content.classList.remove('open'));
+                allIcons.forEach(icon => icon.classList.remove('open'));
+            } else {
+                allContents.forEach(content => content.classList.add('open'));
+                allIcons.forEach(icon => icon.classList.add('open'));
+            }
+        }
+    </script>
+</body>
+</html>
